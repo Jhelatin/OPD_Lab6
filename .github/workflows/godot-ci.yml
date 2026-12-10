@@ -1,0 +1,72 @@
+
+# Название пайплайна
+name: godot-ci
+
+# Условия запуска пайплайна
+on:
+  push:
+    branches:
+      - main
+      - 'ci/**'
+
+# Версия игрового движка
+env:
+  GODOT_VERSION: "4.7.2"
+
+# Задачи пайплайна
+jobs:
+  export-game:
+    # Операционная система раннера
+    runs-on: ubuntu-latest
+
+    # Разрешения встроенного токена GitHub
+    permissions:
+      contents: write
+
+    # Название задачи
+    name: Export game
+
+    steps:
+      # Получение исходного кода проекта
+      - name: Checkout source code
+        uses: actions/checkout@v5
+        with:
+          lfs: true
+          persist-credentials: false
+
+      # Скачивание Godot и экспорт игры
+      - name: Godot Export
+        id: export
+        uses: firebelley/godot-export@v7.0.0
+        with:
+          godot_executable_download_url: https://github.com/godotengine/godot-builds/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64.zip
+
+          godot_export_templates_download_url: https://github.com/godotengine/godot-builds/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_export_templates.tpz
+
+          relative_project_path: ./
+          presets_to_export: "Windows Desktop"
+          cache: true
+          archive_output: true
+          export_debug: false
+
+      # Сохранение полученной сборки
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NazvanieDa-Windows
+          path: ${{ steps.export.outputs.archive_directory }}/*.zip
+          if-no-files-found: error
+
+      # Публикация релиза только из ветки main
+      - name: Create release
+        if: github.ref == 'refs/heads/main'
+        uses: ncipollo/release-action@v1.18.0
+        with:
+          token: ${{ secrets.GH_TOKEN }}
+          generateReleaseNotes: true
+          tag: build-${{ github.run_number }}-${{ github.run_attempt }}
+          name: NazvanieDa Build ${{ github.run_number }}
+          commit: ${{ github.sha }}
+          artifacts: ${{ steps.export.outputs.archive_directory }}/*.zip
+          artifactErrorsFailBuild: true
+
