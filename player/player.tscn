@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dbslsctwk26jh" path="res://player/player.gd" id="3"]
 [ext_resource type="AudioStream" uid="uid://sjod173axgwf" path="res://player/jump.wav" id="5"]
+[ext_resource type="Script" uid="uid://3h5sv5jtbnfi" path="res://player/gun_2.gd" id="5_g6k8r"]
 [ext_resource type="AudioStream" uid="uid://b01brytl75mwa" path="res://player/shoot.wav" id="6"]
 [ext_resource type="Script" uid="uid://delifkap63ect" path="res://player/gun.gd" id="8"]
 [ext_resource type="Texture2D" uid="uid://cc7o7t0ramd6y" path="res://player/robot.webp" id="9"]
@@ -185,12 +186,13 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_k7pfd"]
 radius = 24.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1669610865 groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1669610865 node_paths=PackedStringArray("gun2") groups=["player"]]
 scale = Vector2(0.8, 0.8)
 collision_mask = 30
 floor_constant_speed = true
 platform_on_leave = 2
 script = ExtResource("3")
+gun2 = NodePath("Sprite2D/Gun2")
 
 [node name="ShootAnimation" type="Timer" parent="." unique_id=408985393]
 wait_time = 0.2
@@ -215,6 +217,18 @@ position = Vector2(-30.6589, -6.13176)
 stream = ExtResource("6")
 
 [node name="Cooldown" type="Timer" parent="Sprite2D/Gun" unique_id=546356173]
+wait_time = 0.3
+one_shot = true
+
+[node name="Gun2" type="Marker2D" parent="Sprite2D" unique_id=1706035711]
+position = Vector2(14, 1)
+script = ExtResource("5_g6k8r")
+
+[node name="Shoot" type="AudioStreamPlayer2D" parent="Sprite2D/Gun2" unique_id=46027639]
+position = Vector2(-30.6589, -6.13176)
+stream = ExtResource("6")
+
+[node name="Cooldown" type="Timer" parent="Sprite2D/Gun2" unique_id=1094665675]
 wait_time = 0.3
 one_shot = true
 
