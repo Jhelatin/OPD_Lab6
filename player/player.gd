@@ -24,7 +24,7 @@ var gravity: int = ProjectSettings.get("physics/2d/default_gravity")
 @onready var camera := $Camera as Camera2D
 var _double_jump_charged := false
 
-var have_crab_gun := true
+var have_crab_gun := false
 
 func _physics_process(delta: float) -> void:
 	if is_on_floor():
