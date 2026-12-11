@@ -4,8 +4,8 @@ class_name Player extends CharacterBody2D
 signal coin_collected()
 
 const WALK_SPEED = 330.0
-const ACCELERATION_SPEED = WALK_SPEED * 6.0
-const JUMP_VELOCITY = -725.0
+var ACCELERATION_SPEED = WALK_SPEED * 6.0
+var JUMP_VELOCITY = -725.0
 ## Maximum speed at which the player can fall.
 const TERMINAL_VELOCITY = 700
 
@@ -20,9 +20,11 @@ var gravity: int = ProjectSettings.get("physics/2d/default_gravity")
 @onready var sprite := $Sprite2D as Sprite2D
 @onready var jump_sound := $Jump as AudioStreamPlayer2D
 @onready var gun = sprite.get_node(^"Gun") as Gun
+@export var gun2 : Gun2
 @onready var camera := $Camera as Camera2D
 var _double_jump_charged := false
 
+var have_crab_gun := false
 
 func _physics_process(delta: float) -> void:
 	if is_on_floor():
@@ -49,7 +51,10 @@ func _physics_process(delta: float) -> void:
 
 	var is_shooting := false
 	if Input.is_action_just_pressed("shoot" + action_suffix):
-		is_shooting = gun.shoot(sprite.scale.x)
+		if(have_crab_gun):
+			is_shooting = gun2.shoot(sprite.scale.x)
+		else:
+			is_shooting = gun.shoot(sprite.scale.x)
 
 	var animation := get_new_animation(is_shooting)
 	if animation != animation_player.current_animation and shoot_timer.is_stopped():

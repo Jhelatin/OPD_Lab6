@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://27iywfosb54x"]
+
+[ext_resource type="Script" uid="uid://6dqscwu58oj6" path="res://scripts/bonus.gd" id="1_jn5dp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvd07"]
+
+[node name="Bonus" type="Node2D" unique_id=1834696328]
+script = ExtResource("1_jn5dp")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=950855022]
+collision_layer = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1794653454]
+shape = SubResource("RectangleShape2D_wvd07")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1083096008]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(1, 0.37183127, 0.67851233, 1)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

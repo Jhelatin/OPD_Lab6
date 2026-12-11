@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dbslsctwk26jh" path="res://player/player.gd" id="3"]
 [ext_resource type="AudioStream" uid="uid://sjod173axgwf" path="res://player/jump.wav" id="5"]
+[ext_resource type="Script" uid="uid://3h5sv5jtbnfi" path="res://player/gun_2.gd" id="5_g6k8r"]
 [ext_resource type="AudioStream" uid="uid://b01brytl75mwa" path="res://player/shoot.wav" id="6"]
 [ext_resource type="Script" uid="uid://delifkap63ect" path="res://player/gun.gd" id="8"]
 [ext_resource type="Texture2D" uid="uid://cc7o7t0ramd6y" path="res://player/robot.webp" id="9"]
@@ -182,18 +183,16 @@ _data = {
 &"standing_weapon_ready": SubResource("10")
 }
 
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_k7pfd"]
 radius = 24.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1669610865]
-
+[node name="Player" type="CharacterBody2D" unique_id=1669610865 node_paths=PackedStringArray("gun2") groups=["player"]]
 scale = Vector2(0.8, 0.8)
 collision_mask = 30
 floor_constant_speed = true
 platform_on_leave = 2
 script = ExtResource("3")
-
+gun2 = NodePath("Sprite2D/Gun2")
 
 [node name="ShootAnimation" type="Timer" parent="." unique_id=408985393]
 wait_time = 0.2
@@ -205,11 +204,9 @@ collision_mask = 8
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1975259480]
 position = Vector2(0, -14)
-
 texture = ExtResource("9")
 hframes = 8
 vframes = 8
-
 
 [node name="Gun" type="Marker2D" parent="Sprite2D" unique_id=1046798344]
 position = Vector2(14, 1)
@@ -223,18 +220,28 @@ stream = ExtResource("6")
 wait_time = 0.3
 one_shot = true
 
+[node name="Gun2" type="Marker2D" parent="Sprite2D" unique_id=1706035711]
+position = Vector2(14, 1)
+script = ExtResource("5_g6k8r")
+
+[node name="Shoot" type="AudioStreamPlayer2D" parent="Sprite2D/Gun2" unique_id=46027639]
+position = Vector2(-30.6589, -6.13176)
+stream = ExtResource("6")
+
+[node name="Cooldown" type="Timer" parent="Sprite2D/Gun2" unique_id=1094665675]
+wait_time = 0.3
+one_shot = true
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=783719594]
 libraries/ = SubResource("AnimationLibrary_jnr5f")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=706104833]
-
 position = Vector2(0, -28)
 offset = Vector2(0, 50)
 limit_left = -715
 limit_top = -250
 limit_right = 1425
 limit_bottom = 690
-
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=828592857]
 position = Vector2(0, -14)
@@ -248,13 +255,11 @@ volume_db = -3.0
 layer = 0
 
 [node name="Left" type="TouchScreenButton" parent="UI" unique_id=1622251705]
-
 position = Vector2(157, 813)
 scale = Vector2(2, 2)
 passby_press = true
 action = "move_left"
 visibility_mode = 1
-
 
 [node name="Right" type="TouchScreenButton" parent="UI" unique_id=870027905]
 position = Vector2(425, 813)
@@ -263,13 +268,11 @@ passby_press = true
 action = "move_right"
 visibility_mode = 1
 
-
 [node name="Jump" type="TouchScreenButton" parent="UI" unique_id=1590415985]
 position = Vector2(1871, 813)
 scale = Vector2(2, 2)
 action = "jump"
 visibility_mode = 1
-
 
 [node name="Fire" type="TouchScreenButton" parent="UI" unique_id=495230435]
 position = Vector2(1870, 564)
